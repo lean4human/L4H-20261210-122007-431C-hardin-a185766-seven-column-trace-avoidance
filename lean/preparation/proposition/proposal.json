@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ count the $(n+1)\\times 7$ arrays with entries in $\\{0,1\\}$",
+      "id": "array-index-and-dimensions",
+      "lean_fragment": "abbrev HardinA185766Array (n : ℕ) := Matrix (Fin (n + 1)) (Fin 7) (Fin 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here the trace is the integer sum of the top-left and bottom-right entries.",
+      "id": "integer-main-diagonal-trace",
+      "lean_fragment": "def hardinA185766BlockTrace {n : ℕ} (A : HardinA185766Array n) (i : Fin n)\n    (j : Fin 6) : ℤ :=\n  (A i.castSucc j.castSucc).val + (A i.succ j.succ).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every horizontally or vertically adjacent pair of contiguous $2\\times 2$ blocks has different traces. Here the trace is the integer sum of the top-left and bottom-right entries. Two blocks are adjacent when one is obtained from the other by shifting one position horizontally or vertically.",
+      "id": "horizontal-and-vertical-neighbors",
+      "lean_fragment": "def HardinA185766Admissible {n : ℕ} (A : HardinA185766Array n) : Prop :=\n  (∀ (i : Fin n) (j : Fin 5),\n    hardinA185766BlockTrace A i j.castSucc ≠ hardinA185766BlockTrace A i j.succ) ∧\n  (∀ (i k : Fin n) (j : Fin 6), i.val + 1 = k.val →\n    hardinA185766BlockTrace A i j ≠ hardinA185766BlockTrace A k j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rectangular array has open boundaries. Rows and columns are distinguished by position, so arrays are counted without identifying them under symmetries.",
+      "id": "labeled-finite-count",
+      "lean_fragment": "noncomputable def hardinA185766Count (n : ℕ) : ℤ :=\n  Nat.card {A : HardinA185766Array n // HardinA185766Admissible A}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>18$ the following equality holds in $\\mathbb{Z}$.",
+      "id": "universal-recurrence-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 19 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n)={}&a(n-1)+54a(n-2)+60a(n-3)-400a(n-4)\\\\\n      &-155a(n-5)+924a(n-6)-1220a(n-7)-76a(n-8)\\\\\n      &+1725a(n-9)-642a(n-10)-412a(n-11)-88a(n-12)\\\\\n      &+100a(n-13)+40a(n-14).\n\\end{aligned}\n$$",
+      "id": "fourteen-signed-lags",
+      "lean_fragment": "    hardinA185766Count n =\n      hardinA185766Count (n-1) + 54*hardinA185766Count (n-2) + 60*hardinA185766Count (n-3) -\n      400*hardinA185766Count (n-4) - 155*hardinA185766Count (n-5) + 924*hardinA185766Count (n-6) -\n      1220*hardinA185766Count (n-7) - 76*hardinA185766Count (n-8) + 1725*hardinA185766Count (n-9) -\n      642*hardinA185766Count (n-10) - 412*hardinA185766Count (n-11) - 88*hardinA185766Count (n-12) +\n      100*hardinA185766Count (n-13) + 40*hardinA185766Count (n-14)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a14cc327d67387f1f6d49fe2543bcbd5ab8fd942",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the literal finite counting problem and the printed order-fourteen equality for every index greater than eighteen.",
+      "credit": "R. H. Hardin is credited in OEIS A185766, where the formula is empirical. TrureTuring proves the full stated range at the pinned revision.",
+      "motivation": "Overlapping two-by-two blocks impose local constraints on binary arrays. The OEIS recurrence links counts at successive heights of a seven-column array.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $(n+1)\\times 7$ arrays with entries in $\\{0,1\\}$ such that every horizontally or vertically adjacent pair of contiguous $2\\times 2$ blocks has different traces. Here the trace is the integer sum of the top-left and bottom-right entries. Two blocks are adjacent when one is obtained from the other by shifting one position horizontally or vertically.\n\nProve that for every integer $n>18$ the following equality holds in $\\mathbb{Z}$.\n\n$$\n\\begin{aligned}\na(n)={}&a(n-1)+54a(n-2)+60a(n-3)-400a(n-4)\\\\\n      &-155a(n-5)+924a(n-6)-1220a(n-7)-76a(n-8)\\\\\n      &+1725a(n-9)-642a(n-10)-412a(n-11)-88a(n-12)\\\\\n      &+100a(n-13)+40a(n-14).\n\\end{aligned}\n$$",
+      "title": "Hardin’s seven-column trace-avoidance recurrence (OEIS A185766)"
+    },
+    "zh": {
+      "contribution": "目标形式化按位置区分的有限计数，并要求对每个大于十八的下标证明原文带符号的十四阶递推等式。",
+      "credit": "OEIS A185766 条目署名 R. H. Hardin，公式标为经验所得。固定提交中的 TrureTuring 定理证明了原文的全部下标范围。",
+      "motivation": "相互重叠的二乘二子块对二值数组施加局部约束。OEIS 条目中的递推式联系了七列数组在不同高度的计数。",
+      "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足下述条件的 $(n+1)\\times 7$ 二值数组的个数，其中每个元素均属于 $\\{0,1\\}$。任意一对水平或竖直相邻的连续 $2\\times 2$ 子块的迹必须不同。子块的迹是左上角与右下角元素在整数中的和。若一个子块由另一个子块沿水平方向或竖直方向平移一格得到，则称这两个子块相邻。\n\n证明对每个整数 $n>18$，下列等式在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&a(n-1)+54a(n-2)+60a(n-3)-400a(n-4)\\\\\n      &-155a(n-5)+924a(n-6)-1220a(n-7)-76a(n-8)\\\\\n      &+1725a(n-9)-642a(n-10)-412a(n-11)-88a(n-12)\\\\\n      &+100a(n-13)+40a(n-14).\n\\end{aligned}\n$$",
+      "title": "Hardin 的七列二值数组迹规避递推猜想（OEIS A185766）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122007-431C-hardin-a185766-seven-column-trace-avoidance",
+  "review_scope": {
+    "boundary_cases": "At index nineteen the fourteen lagged indices are all at least five. Block adjacency respects open boundaries and involves no wraparound.",
+    "correspondence": {
+      "conclusion": "The positive integer equality holds at every eligible index with all fourteen signed coefficients in the stated lag order.",
+      "correspondence": "Bounded Fin indices encode the rectangle and exact neighbor relations. The finite subtype cardinality and integer cast give the count used in the equality.",
+      "definitions": "The frozen manuscript specifies literal binary arrays, ordinary integer main-diagonal trace, orthogonal one-step adjacency, and open labeled boundaries.",
+      "hypotheses": "The index belongs to the source sequence. The sole FORMULA restricts the recurrence to n greater than eighteen, equivalent to the Lean lower bound.",
+      "reviewer": "site-review-tfGrfPd2_FH1YASq5cJqCJFwR7ur7JPTZS7X0MToFa8",
+      "scope": "The formal assertion covers the seven-column recurrence with its printed cutoff. Minimal order, a formula uniform in width, and cutoff sharpness are separate questions.",
+      "source_statement": "OEIS A185766 NAME defines the count, OFFSET starts it at one, and the sole FORMULA states the empirical equality for n greater than eighteen."
+    },
+    "dependencies": "The target uses Mathlib matrix and cardinality definitions. The pinned upstream theorem is separate evidence for the proof contribution.",
+    "domains": "Fin indices describe n plus one rows, seven labeled columns and two possible values. The count and signed recurrence arithmetic lie in the integers.",
+    "nonvacuity": "The recurrence range includes nineteen. The indicator array of odd-row odd-column positions provides admissible arrays by alternating adjacent traces.",
+    "preparer": "site-publication-a14cc327d67387f1f6d49fe2543bcbd5ab8fd942",
+    "reviewer": "site-review-tfGrfPd2_FH1YASq5cJqCJFwR7ur7JPTZS7X0MToFa8",
+    "source_sha256": "86170fbff6a5c69066c00899209adb4cd42b400e20a48ebc190df50d1a98c042",
+    "target_digest": "5f0da19f3873e7268b7aa50eaa9ec5d8fcaa5beab3e52db080370e262a99d1d1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A185766, revision 9 as identified by the archive, sole FORMULA entry beginning “Empirical:” and ending “for n>18”. NAME defines the arrays, OFFSET is 1,1, and AUTHOR credits R. H. Hardin with the entry date 3 February 2011.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited in the OEIS entry, which presents the recurrence as empirical. TrureTuring proves the full recurrence for all stated indices in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA185766Recurrence.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "a14cc327d67387f1f6d49fe2543bcbd5ab8fd942",
+    "sha256": "86170fbff6a5c69066c00899209adb4cd42b400e20a48ebc190df50d1a98c042"
+  },
+  "source_digest": "86170fbff6a5c69066c00899209adb4cd42b400e20a48ebc190df50d1a98c042",
+  "sources": {
+    "README.md": {
+      "sha256": "86170fbff6a5c69066c00899209adb4cd42b400e20a48ebc190df50d1a98c042"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.SetTheory.Cardinal.NatCard\nimport Mathlib.Data.Matrix.Basic\n\nabbrev HardinA185766Array (n : ℕ) := Matrix (Fin (n + 1)) (Fin 7) (Fin 2)\n\ndef hardinA185766BlockTrace {n : ℕ} (A : HardinA185766Array n) (i : Fin n)\n    (j : Fin 6) : ℤ :=\n  (A i.castSucc j.castSucc).val + (A i.succ j.succ).val\n\ndef HardinA185766Admissible {n : ℕ} (A : HardinA185766Array n) : Prop :=\n  (∀ (i : Fin n) (j : Fin 5),\n    hardinA185766BlockTrace A i j.castSucc ≠ hardinA185766BlockTrace A i j.succ) ∧\n  (∀ (i k : Fin n) (j : Fin 6), i.val + 1 = k.val →\n    hardinA185766BlockTrace A i j ≠ hardinA185766BlockTrace A k j)\n\nnoncomputable def hardinA185766Count (n : ℕ) : ℤ :=\n  Nat.card {A : HardinA185766Array n // HardinA185766Admissible A}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 19 ≤ n →\n    hardinA185766Count n =\n      hardinA185766Count (n-1) + 54*hardinA185766Count (n-2) + 60*hardinA185766Count (n-3) -\n      400*hardinA185766Count (n-4) - 155*hardinA185766Count (n-5) + 924*hardinA185766Count (n-6) -\n      1220*hardinA185766Count (n-7) - 76*hardinA185766Count (n-8) + 1725*hardinA185766Count (n-9) -\n      642*hardinA185766Count (n-10) - 412*hardinA185766Count (n-11) - 88*hardinA185766Count (n-12) +\n      100*hardinA185766Count (n-13) + 40*hardinA185766Count (n-14)\n",
+    "state": "preparing",
+    "target_digest": "5f0da19f3873e7268b7aa50eaa9ec5d8fcaa5beab3e52db080370e262a99d1d1"
+  },
+  "target_id": "proposition"
+}

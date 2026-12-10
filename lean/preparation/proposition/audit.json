@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first index one there are two rows. The auxiliary Lean definition at zero is outside the defined source sequence.",
+      "clause": "array-index-and-dimensions",
+      "conclusion": "The Lean matrix type gives precisely the position-indexed binary arrays before imposing the trace inequalities.",
+      "definitions": "The source rectangle has n plus one rows and seven columns. Fin 2 gives the literal values zero and one.",
+      "dependencies": "The ambient type uses only Matrix and finite row, column and value indices. The admissibility filter is a separate definition.",
+      "hypotheses": "The NAME defines the array size and palette. The first coordinate of OFFSET is one and sets the sequence domain.",
+      "nonvacuity": "The all-zero matrix is an element of the ambient matrix type at each height, before the admissibility filter.",
+      "quantifiers": "The sequence definition applies to every integer index at least one. The recurrence later uses the natural representative of every index in its own range.",
+      "scope_and_credit": "The dimensions and binary entries are from Hardin’s A185766 NAME, and the range is from its OFFSET. The width is exactly seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the final legal origin the bottom-right entry may lie in the last row or column. No index wraps to the first row or column.",
+      "clause": "integer-main-diagonal-trace",
+      "conclusion": "The expression is the conventional main-diagonal trace, taking the possible integer values zero, one and two.",
+      "definitions": "The source trace is the integer sum of the top-left and bottom-right entries, which Lean selects at the origin and its two successors.",
+      "dependencies": "The definition uses the finite matrix indices, projections of the binary entries to their numeric values, and integer addition.",
+      "hypotheses": "Both origin indices have successors inside the rectangle. Fin n and Fin 6 encode exactly the eligible block origins.",
+      "nonvacuity": "At n equal to one, all six column origins still define genuine two-by-two blocks with two distinct diagonal entries.",
+      "quantifiers": "The trace definition applies to every legal origin of a contiguous two-by-two block in any matrix of the specified type.",
+      "scope_and_credit": "The frozen definition spells out the ordinary trace in Hardin’s NAME. It agrees with the pinned TrureTuring definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one no vertical neighboring blocks exist, but there are still five horizontal comparisons. Other heights use the same open edges.",
+      "clause": "horizontal-and-vertical-neighbors",
+      "conclusion": "The conjunction asserts the two required neighbor comparisons. Symmetry of inequality covers reversing the order of a pair.",
+      "definitions": "A unit horizontal shift keeps the origin row fixed. A unit vertical shift keeps the origin column fixed and advances the origin row by one.",
+      "dependencies": "Both clauses compare the same integer trace function on bounded origins. No wraparound or diagonal shift is encoded.",
+      "hypotheses": "Fin 5 specifies the left origins with a next block column. The vertical clause requires both row origins in Fin n and the exact successor relation.",
+      "nonvacuity": "With zero-based coordinates, ones at intersections of odd rows and odd columns give traces alternating between zero and one for adjacent origins.",
+      "quantifiers": "Every eligible orthogonal adjacent pair must have distinct traces. The horizontal pairs are listed left to right and the vertical pairs top to bottom.",
+      "scope_and_credit": "The two conjuncts implement the horizontal and vertical neighbor exclusion in the A185766 NAME and the frozen unit-shift convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin and neighbor ranges enforce open boundaries. No condition joins the first and last rows or columns as cyclic neighbors.",
+      "clause": "labeled-finite-count",
+      "conclusion": "Each admissible array contributes once with its given row and column positions. There is no quotient by permutations or symmetries.",
+      "definitions": "Nat.card returns the finite cardinality of the subtype, and the count is then embedded in the integers for recurrence arithmetic.",
+      "dependencies": "The count depends on the matrix type and the conjunction of trace inequalities. The integer cast preserves the cardinality.",
+      "hypotheses": "The ambient matrix is finite because both index sets and the palette are finite. Its admissible subtype inherits finiteness.",
+      "nonvacuity": "The indicator of odd-row odd-column intersections has alternating block traces and gives an admissible array at every source height.",
+      "quantifiers": "At each sequence index, every position-indexed array satisfying both local trace conditions belongs to the counted subtype.",
+      "scope_and_credit": "The finite subtype models the ordinary literal array count in Hardin’s A185766 NAME and the frozen labeled-array assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index nineteen, the furthest lag is five. The index eighteen is outside the requested obligation.",
+      "clause": "universal-recurrence-range",
+      "conclusion": "The equality is asserted for every index from nineteen onward, with sequence values in the integers.",
+      "definitions": "The strict OEIS bound and the weak Lean bound describe the same set of indices because the indices are discrete.",
+      "dependencies": "The threshold keeps each lagged index from one through fourteen positive, so natural subtraction agrees with ordinary subtraction.",
+      "hypotheses": "The sole recurrence premise on n is the printed lower bound. The separate sequence domain starts at one.",
+      "nonvacuity": "Nineteen satisfies the lower bound, and so does every later index. The universal implication has a nonempty infinite range.",
+      "quantifiers": "Every integer n greater than eighteen has a unique natural representative with nineteen at most n. Lean universally quantifies over those indices.",
+      "scope_and_credit": "The sole empirical FORMULA supplies the range. The question of whether nineteen is the sharpest start remains a separate assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At nineteen, the fourteen lagged values have indices eighteen through five and fall inside the source sequence.",
+      "clause": "fourteen-signed-lags",
+      "conclusion": "The positive equality uses the same fourteen signed coefficients as the sole FORMULA, in the same lag order.",
+      "definitions": "Each right-hand value uses the same integer-valued counting function as the left side, evaluated at its respective lagged index.",
+      "dependencies": "The integer cardinality cast preserves the negative terms, and the lower bound prevents natural-subtraction truncation.",
+      "hypotheses": "The equation uses only the lower bound on the index, with no extra parity, upper-bound or extendibility restriction.",
+      "nonvacuity": "At the first included index both sides give integers from finite counts. The asserted relation between them is substantive.",
+      "quantifiers": "Under the preceding universal bound the equation holds at the chosen index, with one term for each lag from one to fourteen.",
+      "scope_and_credit": "Hardin’s OEIS entry states the formula as empirical. The separate fixed TrureTuring declaration proves the equality on the complete printed range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb68fa8211eb9eafe30a6137e14946aa0e328abd613ebffc0122123a01926463",
+  "repository": "lean4human/L4H-20261210-122007-431C-hardin-a185766-seven-column-trace-avoidance",
+  "reviewer_operation": "site-review-tfGrfPd2_FH1YASq5cJqCJFwR7ur7JPTZS7X0MToFa8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the sole empirical FORMULA and its strict bound, the NAME and OFFSET conventions, and the frozen manuscript’s explicit trace, adjacency and open labeled counting definitions. All fourteen signed lags agree with the integer equality in the fixed Lean target. The archive’s minimality and variable-width questions and its separate cutoff computation do not enter the sole FORMULA.",
+  "source_digest": "86170fbff6a5c69066c00899209adb4cd42b400e20a48ebc190df50d1a98c042",
+  "target_id": "proposition"
+}
