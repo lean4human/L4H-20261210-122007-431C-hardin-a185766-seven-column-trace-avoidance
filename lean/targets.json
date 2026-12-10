@@ -24,6 +24,30 @@
           "value": "虽然约束涉及相互重叠的子块，这条十四阶递推式只需有限个初始计数，即可确定下标大于 18 的所有计数。"
         }
       },
+      "review": {
+        "boundary_cases": "At index nineteen the fourteen lagged indices are all at least five. Block adjacency respects open boundaries and involves no wraparound.",
+        "correspondence": {
+          "conclusion": "The positive integer equality holds at every eligible index with all fourteen signed coefficients in the stated lag order.",
+          "correspondence": "Bounded Fin indices encode the rectangle and exact neighbor relations. The finite subtype cardinality and integer cast give the count used in the equality.",
+          "definitions": "The frozen manuscript specifies literal binary arrays, ordinary integer main-diagonal trace, orthogonal one-step adjacency, and open labeled boundaries.",
+          "hypotheses": "The index belongs to the source sequence. The sole FORMULA restricts the recurrence to n greater than eighteen, equivalent to the Lean lower bound.",
+          "reviewer": "site-review-tfGrfPd2_FH1YASq5cJqCJFwR7ur7JPTZS7X0MToFa8",
+          "scope": "The formal assertion covers the seven-column recurrence with its printed cutoff. Minimal order, a formula uniform in width, and cutoff sharpness are separate questions.",
+          "source_statement": "OEIS A185766 NAME defines the count, OFFSET starts it at one, and the sole FORMULA states the empirical equality for n greater than eighteen."
+        },
+        "dependencies": "The target uses Mathlib matrix and cardinality definitions. The pinned upstream theorem is separate evidence for the proof contribution.",
+        "domains": "Fin indices describe n plus one rows, seven labeled columns and two possible values. The count and signed recurrence arithmetic lie in the integers.",
+        "evidence": {
+          "audit_sha256": "8924481e2410c41b591cc2055e64ff520692e1755776c6fa482cb5fe43281b5c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb68fa8211eb9eafe30a6137e14946aa0e328abd613ebffc0122123a01926463"
+        },
+        "nonvacuity": "The recurrence range includes nineteen. The indicator array of odd-row odd-column positions provides admissible arrays by alternating adjacent traces.",
+        "preparer": "site-publication-a14cc327d67387f1f6d49fe2543bcbd5ab8fd942",
+        "reviewer": "site-review-tfGrfPd2_FH1YASq5cJqCJFwR7ur7JPTZS7X0MToFa8",
+        "source_sha256": "86170fbff6a5c69066c00899209adb4cd42b400e20a48ebc190df50d1a98c042",
+        "target_digest": "5f0da19f3873e7268b7aa50eaa9ec5d8fcaa5beab3e52db080370e262a99d1d1"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "a14cc327d67387f1f6d49fe2543bcbd5ab8fd942",
         "sha256": "86170fbff6a5c69066c00899209adb4cd42b400e20a48ebc190df50d1a98c042"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f0da19f3873e7268b7aa50eaa9ec5d8fcaa5beab3e52db080370e262a99d1d1"
     }
   }
